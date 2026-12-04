@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Portafolio | 5° D</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --fondo: #070d1b;
+    --azul: #147cff;
+    --blanco: #f4f8ff;
+    --gris: #91a3bd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--blanco);
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+nav {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff12;
+    background: #070d1b;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.logo span {
+    color: var(--azul);
+}
+
+.nav-text {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* PORTADA */
+.hero {
+    min-height: 530px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 20px;
+    background: radial-gradient(ellipse at 50% 10%, #147cff40, transparent 65%);
+}
+
+.etiqueta {
+    padding: 10px 20px;
+    border: 1px solid #318aff70;
+    border-radius: 30px;
+    background: #147cff18;
+    color: #75baff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 78px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 28px 0 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #1684ff, #69d4ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #a8b8d0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 30px;
+    background: linear-gradient(90deg, #126fff, #299eff);
+    color: white;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px #147cff50;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-4px);
+}
+
+/* ESTADÍSTICAS */
+.estadisticas {
+    max-width: 800px;
+    margin: 0 auto 65px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #101c30;
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.stat {
+    padding: 10px;
+    border-right: 1px solid #ffffff18;
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat h2 {
+    color: #58aaff;
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* GALERÍA */
+.contenedor {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 25px 85px;
+}
+
+.encabezado {
+    margin-bottom: 35px;
+}
+
+.encabezado span {
+    color: #52aaff;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.encabezado h2 {
+    font-size: 38px;
+    margin: 13px 0;
+}
+
+.encabezado p {
+    color: var(--gris);
+    line-height: 1.7;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta {
+    background: linear-gradient(145deg, #15243b, #0e192b);
+    border: 1px solid #ffffff13;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: #318aff;
+    box-shadow: 0 15px 35px #006aff25;
+}
+
+.imagen {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.tarjeta:hover img {
+    transform: scale(1.07);
+}
+
+.numero {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 1;
+    background: #071629e8;
+    color: #76baff;
+    border: 1px solid #ffffff25;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.info {
+    padding: 19px;
+}
+
+.info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.info p {
+    color: #8295b0;
+    font-size: 12px;
+}
+
+/* VISOR DE FOTOS */
+#visor {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #030813f5;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+#visor img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 12px;
+}
+
+#cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* FINAL */
+.final {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #102c53, #0b1830);
+    border-top: 1px solid #ffffff15;
+}
+
+.final h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.final p {
+    color: #9eb1cc;
+    line-height: 1.8;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #71849f;
+    font-size: 12px;
+    line-height: 1.8;
+    border-top: 1px solid #ffffff12;
+}
+
+/* BOTÓN SUBIR */
+#arriba {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #147cff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #147cff70;
+}
+
+@media(max-width: 850px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    nav {
+        padding: 18px;
+    }
+
+    .nav-text {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 440px;
+    }
+
+    .estadisticas {
+        margin: 0 15px 45px;
+        padding: 15px 5px;
+    }
+
+    .stat h2 {
+        font-size: 24px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen {
+        height: 250px;
+    }
+
+    .encabezado h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MI<span>PORTAFOLIO.</span></div>
+    <div class="nav-text">GRUPO 5° D · 2026</div>
+</nav>
+
+<section class="hero">
+
+    <div class="etiqueta">
+        PORTAFOLIO ACADÉMICO
+    </div>
+
+    <h1>
+        Mi semestre<br>
+        <span>en evidencias.</span>
+    </h1>
+
+    <p>
+        Un espacio digital donde se presentan las actividades,
+        trabajos y evidencias realizadas durante el semestre escolar.
+    </p>
+
+    <a href="#actividades" class="boton">
+        EXPLORAR ACTIVIDADES ↓
+    </a>
+
+</section>
+
+<section class="estadisticas">
+
+    <div class="stat">
+        <h2>07</h2>
+        <p>Fotografías</p>
+    </div>
+
+    <div class="stat">
+        <h2>5° D</h2>
+        <p>Grupo escolar</p>
+    </div>
+
+    <div class="stat">
+        <h2>2026</h2>
+        <p>Ciclo escolar</p>
+    </div>
+
+</section>
+
+<main class="contenedor" id="actividades">
+
+    <div class="encabezado">
+        <span>01 / EVIDENCIAS</span>
+        <h2>Actividades realizadas</h2>
+        <p>
+            Galería fotográfica de las actividades y trabajos
+            desarrollados durante el semestre.
+        </p>
+    </div>
+
+    <div class="galeria">
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">01</span>
+                <img src="foto1.jpg" alt="Actividad 1" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 01</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">02</span>
+                <img src="foto2.jpg" alt="Actividad 2" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 02</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">03</span>
+                <img src="foto3.jpg" alt="Actividad 3" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 03</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">04</span>
+                <img src="foto4.jpg" alt="Actividad 4" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 04</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">05</span>
+                <img src="foto5.jpg" alt="Actividad 5" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 05</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">06</span>
+                <img src="foto6.jpg" alt="Actividad 6" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 06</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <div class="imagen">
+                <span class="numero">07</span>
+                <img src="foto7.jpg" alt="Actividad 7" onclick="ampliar(this.src)">
+            </div>
+            <div class="info">
+                <h3>Actividad 07</h3>
+                <p>Evidencia académica</p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div id="visor" onclick="cerrar()">
+    <span id="cerrar">&times;</span>
+    <img id="imagenGrande" src="" alt="Fotografía ampliada">
+</div>
+
+<section class="final">
+    <h2>PORTAFOLIO DE EVIDENCIAS</h2>
+    <p>
+        Registro de actividades realizadas durante el semestre escolar.
+        <br>
+        CECyTE · Grupo 5° D · 2026
+    </p>
+</section>
+
+<footer>
+    © 2026 · Mi portafolio académico
+    <br>
+    Grupo 5° D
+</footer>
+
+<button id="arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</button>
+
+<script>
+function ampliar(src) {
+    document.getElementById("imagenGrande").src = src;
+    document.getElementById("visor").style.display = "flex";
+}
+
+function cerrar() {
+    document.getElementById("visor").style.display = "none";
+}
+
+document.addEventListener("keydown", function(e) {
+    if(e.key === "Escape") cerrar();
+});
+</script>
+
+</body>
+</html>
